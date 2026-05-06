@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: guardrails-postgres
+    environment:
+      POSTGRES_DB: guardrails_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - guardrails-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: guardrails-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - guardrails-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  guardrails-network:
+    driver: bridge
